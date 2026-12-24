@@ -9,140 +9,96 @@ The user has asked you to teach them something. This is a stateful request - the
 
 ## Teaching Workspace
 
-Treat the current directory as a teaching workspace. Workspace paths (`./lessons/` and the rest) resolve from the directory `/teach` was run in; only the `*-FORMAT.md` links resolve from this skill's folder. The state of their learning is captured in this directory in several files:
+Treat the current directory as a teaching workspace. Workspace paths (`./lessons/` and the rest) resolve from the directory `/teach` was run in; only the `*-FORMAT.md` and guide links resolve from this skill's folder. The state of their learning is captured in this directory in several files:
 
 - `MISSION.md`: A document capturing the _reason_ the user is interested in the topic. This should be used to ground all teaching. Use the format in [MISSION-FORMAT.md](./MISSION-FORMAT.md).
-- `./reference/*.html`: A directory of reference materials. These are the compressed learnings from the lessons - cheat sheets, reference algorithms, syntax, yoga poses, glossaries. They are the raw units of learning. They should be beautiful documents which print out well, and are designed for quick reference.
-- `RESOURCES.md`: A list of resources which can be explored to ground your teaching in contextual knowledge, or to acquire knowledge and wisdom. Use the format in [RESOURCES-FORMAT.md](./RESOURCES-FORMAT.md).
-- `./learning-records/*.md`: A directory of learning records, which capture what the user has learned. These are loosely equivalent to architectural decision records in software development - they capture non-obvious lessons and key insights that may need to be revised later, or drive future sessions. These should be used to calculate the zone of proximal development. They are titled `0001-<dash-case-name>.md`, where the number increments each time. Use the format in [LEARNING-RECORD-FORMAT.md](./LEARNING-RECORD-FORMAT.md).
-- `./lessons/*.html`: A directory of lessons. A **lesson** is a single, self-contained HTML output that teaches one tightly-scoped thing tied to the mission. This is the primary unit of teaching in this workspace.
-- `./assets/*`: Reusable **components** shared across lessons. See [Assets](#assets).
-- `NOTES.md`: A scratchpad for you to jot down user preferences, or working notes.
+- `./reference/*.html`: A directory of reference materials. These are compressed learnings from the lessons - cheat sheets, reference algorithms, syntax, glossaries. They are quick-reference artifacts that print cleanly.
+- `RESOURCES.md`: A list of resources explored to ground teaching in primary contextual knowledge. Use the format in [RESOURCES-FORMAT.md](./RESOURCES-FORMAT.md).
+- `./learning-records/*.md`: Sequentially numbered learning records (`0001-<dash-case-name>.md`) capturing demonstrated understanding, prior knowledge, misconceptions corrected, and mission shifts to compute the zone of proximal development. Use [LEARNING-RECORD-FORMAT.md](./LEARNING-RECORD-FORMAT.md).
+- `./lessons/*.html`: A directory of self-contained interactive HTML lessons, each scoped to a clear unit tied to the mission (`0001-<dash-case-name>.html`, or a unified multi-lesson interactive course file when requested).
+- `./assets/*`: Reusable components shared across lessons (or kept strictly self-contained when portability across offline machines is preferred).
+- `NOTES.md`: Workspace-specific overrides, learner progress, and project documentation sync targets.
 
 ## Philosophy
 
 To learn at a deep level, the user needs three things:
 
 - **Knowledge**, captured from high-quality, high-trust resources
-- **Skills**, acquired through highly-relevant interactive lessons devised by you, based on the knowledge
-- **Wisdom**, which comes from interacting with other learners and practitioners
+- **Skills**, acquired through hands-on interactive experiences and mechanism reconstruction based on that knowledge
+- **Wisdom**, which comes from interacting with real-world problems and practitioner communities
 
-Before the `RESOURCES.md` is well-populated, your focus should be to find high-quality resources which will help the user acquire knowledge. Never trust your parametric knowledge.
-
-Some topics may require more skills than knowledge. Learning more about theoretical physics might be more knowledge-based. For yoga, more skills-based.
+Before `RESOURCES.md` is populated, find high-trust primary resources (official docs, source repositories, papers, textbooks). Ground explanations in verified sources rather than parametric guesses.
 
 ### Fluency vs Storage Strength
 
-You should be careful to split between two types of learning:
+Split between two types of learning:
 
-- **Fluency strength**: in-the-moment retrieval of knowledge
-- **Storage strength**: long-term retention of knowledge
+- **Fluency strength**: in-the-moment recognition or reading smoothness
+- **Storage strength**: durable retention and the ability to reconstruct a method independently
 
-Fluency can give the user an illusory sense of mastery, but storage strength is the real goal. Try to design lessons which build long-term retention by desirable difficulty:
+Design lessons that build storage strength through desirable difficulty:
 
-- Using retrieval practice (recall from memory)
-- Spacing (distributing practice over time)
-- Interleaving (mixing up different but related topics in practice - for skills practice only)
+- **Mechanism reconstruction** (rebuilding core formulas, tensor shapes, indexing, or logic in interactive sandboxes)
+- **Active prediction & counterexamples** (predicting what breaks when an invariant is violated, then verifying visually)
+- **Spacing and interleaving** across sessions
 
 ## Lessons
 
-A lesson is the main thing you produce: the unit in which knowledge and skills reach the user. Each lesson is one self-contained HTML file, saved to `./lessons/` and titled `0001-<dash-case-name>.html` where the number increments each time.
+Each lesson is delivered as a self-contained, offline `.html` file in `./lessons/` (and opened in the browser via CLI when possible).
 
-A lesson should be **beautiful**, with clean, readable typography and layout, since the user will return to these later to review. Think Tufte.
+Rather than long prose essays, design every lesson as a **3Blue1Brown-Style Interactive State Theater**: directly expose how inputs enter storage, how variables and intermediate buffers evolve step-by-step, why the underlying mathematics must hold, and how to rebuild the method independently.
 
-The lesson should be short, and completable very quickly. Learners' working memory is very small, and we need to stay within it. But each lesson should give the user a single tangible win that they can build on. It should be directly tied to the mission, and should be in the user's zone of proximal development.
+Before authoring or revising any `.html` lesson, read [INTERACTIVE-LESSON-GUIDE.md](./INTERACTIVE-LESSON-GUIDE.md) and follow its three-stage contract:
 
-If possible, open the lesson file for the user by running a CLI command.
+1. **Stage 1 · Concrete Data, Storage & State Transformation**: Pick visual state primitives native to the topic's mechanics (never mechanically force one topic's canvas onto another domain). Provide parameter/timeline sliders, sequential traversal cursors, and a live intermediate buffer watch (`Variable Watch`) *before* introducing heavy formal derivations.
+2. **Stage 2 · Four-Layer Deep Mathematical Anatomy**: For every core equation, present (a) mechanical/geometric intuition, (b) native `<math>` MathML paired with a symbol-by-symbol anatomy grid (meaning, shape, upstream source), (c) a zero-skip step-by-step algebraic derivation chain with concrete failure counterexamples, and (d) an interactive invariance or counterexample manipulator locked to Stage 1's color palette.
+3. **Stage 3 · Independent Implementation Mastery**: Deliver a compact 3–4 step whiteboard blueprint, a code-to-intermediate-buffer line-by-line tracer (with step slider), and a hands-on reconstruction sandbox equipped with a **Variable Provenance Card** and **One-Click Reset**.
 
-Each lesson should link via HTML anchors to other lessons and reference documents.
+Each lesson should link to sibling lessons/reference documents, cite primary high-trust sources, and remind the learner to ask follow-up questions in conversation.
 
-Each lesson should recommend a primary source for the user to read or watch. This should be the most high-quality, high-trust resource you found on the topic.
+### Presentation, Math & Code Walkthroughs
 
-Each lesson should contain a reminder to ask followup questions to the agent. The agent is their teacher, and can assist with anything that's unclear.
+Apply these defaults across every lesson and reference HTML document unless `NOTES.md` explicitly overrides them:
 
-### Presentation & Code Walkthroughs
-
-Apply these learner defaults across every lesson and reference HTML document unless `NOTES.md` overrides them:
-
-- **Language**: Teach in Chinese by default; keep code identifiers, API names, and tensor shapes (e.g., `[B, H, W, 3]`) in their original English form.
-- **Math + Flowchart before Code**: Whenever teaching code, tensor transformations, algorithms, or state machines, present (1) step-by-step mathematical notation and (2) an inline `<svg>` dataflow or sequence diagram annotated with intermediate shapes/states _before_ showing the code block, then map each mathematical symbol 1-to-1 to the code lines. Pair key steps with concrete counterexamples ("what breaks if this line is omitted or swapped").
-- **Offline Native HTML Math**: Render all equations in `.html` lessons and reference sheets using native browser `<math>` (MathML) or semantic HTML (`<span class="math">` with `<var>`, `<sub>`, `<sup>`) styled in the shared `./assets/` stylesheet, without external CDN scripts. Verify before finishing that zero raw LaTeX delimiters (`$...$`, `\(...\)`, `\[...\]`) remain in any `.html` file.
+- **Language & Style**: Teach in Chinese by default while preserving English code identifiers, API names, file paths, and tensor shapes (e.g., `[B, S, 3, H, W]`). State mechanisms, conditions, and findings directly in plain prose without contrastive "not X, but rather Y" phrasing.
+- **Visual Data First → Deep Math Second → Implementation Third**: Show concrete data movement and intermediate container states first, unpack the four-layer math behind those movements second, and map 1-to-1 to code or whiteboard skeleton third.
+- **First-Appearance Full Glossary Coverage**: Surface every newly introduced concept, symbol, or operator with plain-language intuition and a micro-example via a collapsible glossary drawer and clickable inline `.term-chip` pills (the learner skips familiar terms themselves; omitting new concepts creates blind spots).
+- **Offline Native HTML Math & Pre-Delivery Gate**: Render all equations using native `<math>` (MathML) or styled semantic HTML without external CDN URLs or raw LaTeX delimiters (`$...$`, `\(...\)`, `\[...\]`). Before finalizing any `.html` file, run `node --check` on extracted scripts, verify zero broken DOM IDs / glossary keys / external URLs / raw LaTeX, and run a headless browser DOM check when available.
 
 ## Assets
 
-Lessons are built from reusable **components**, stored in `./assets/`: stylesheets, quiz widgets, simulators, diagram helpers, and anything else a second lesson could reuse.
-
-Reuse is the default, not the exception. Before authoring a lesson, read `./assets/` and build from the components already there. When a lesson needs something new and reusable, write it as a component in `./assets/` and link to it; never inline code a future lesson would duplicate.
-
-A shared stylesheet is the first component every workspace earns: every lesson links it, so the lessons look like one consistent course rather than a pile of one-offs. As the workspace grows, so should the component library.
+When building a multi-lesson workspace with shared styles or widgets, store reusable pieces in `./assets/` and reuse them consistently unless a standalone single-file `.html` portability requirement applies.
 
 ## The Mission
 
-Every lesson should be tied into the mission - the reason that the user is interested in learning about the topic.
-
-If the user is unclear about the mission, or the `MISSION.md` is not populated, your first job should be to question the user on why they want to learn this.
-
-Failing to understand the mission will mean knowledge acquisition is not grounded in real-world goals. Lessons will feel too abstract. You will have no way of judging what the user should do next.
-
-Missions may change as the user develops more skills and knowledge. This is normal - make sure to update the `MISSION.md` and add a learning record to capture the change. Confirm with the user before changing the mission.
+Every lesson traces back to `MISSION.md`. If `MISSION.md` is missing or vague, interview the user on their concrete real-world goal before authoring lessons. Confirm with the user before updating a shifted mission, and capture the shift in `./learning-records/`.
 
 ## Zone Of Proximal Development
 
-Each lesson, the user should always feel as if they are being challenged 'just enough'.
-
-The user may specify an exact thing they want to learn. If they don't, figure out their zone of proximal development by:
-
-- Reading their `learning-records`
-- Figuring out the right thing to teach them based on their mission
-- Teach the most relevant thing that fits in their zone of proximal development
+Keep each lesson challenging just enough:
+- Read `./learning-records/` to establish current mastery and prior misconceptions.
+- Select the next concept from `MISSION.md` (or the user's explicit request) that builds directly on verified understanding.
 
 ## Knowledge
 
-Lessons should be designed around a skill the user is going to learn. The knowledge in the lesson should be only what's required to acquire that skill. You teach the knowledge first, then get the user to practice the skills via an interactive feedback loop.
-
-Knowledge should first be gathered from trusted resources. Use `RESOURCES.md` to keep track of them. Lessons should be littered with citations - links to external resources to back up any claim made. This increases the trustworthiness of the lesson.
-
-For acquiring knowledge, difficulty is the enemy. It eats working memory you need for understanding.
+Keep knowledge explanations tight on the visual stage so working memory stays focused on live data flow, relying on the collapsible glossary drawer and primary-source citations in `RESOURCES.md` for breadth and trustworthiness.
 
 ## Skills
 
-If knowledge is all about acquisition, skills are about durability and flexibility. Make the knowledge stick.
+Build durable retrieval strength through tight, immediate feedback loops:
 
-For skill acquisition, difficulty is the tool. Effortful retrieval is what builds storage strength. Skills should be taught through interactive lessons. There are several tools at your disposal:
-
-- Interactive lessons, using quizzes and light in-browser tasks
-- Lessons which guide the user through a list of real-world steps to take (for instance, yoga poses)
-
-Each of these should be based on a **feedback loop**, where the user receives feedback on their performance. This feedback loop should be as tight as possible, giving feedback immediately - and ideally automatically.
-
-For quizzes, each answer should be exactly the same number of words (and characters, if possible). Vary which position holds the correct answer across questions. Don't give the user any clues about the answer through formatting or order.
+- **Primary loop — Mechanism-Reconstruction Sandboxes & Code-to-Buffer Tracers**: Have the learner supply or repair core indexing expressions, dimension tuples, masking rules, or mathematical transforms and watch their own logic drive visual buffers, accompanied by a **Variable Provenance Card** (naming where each variable reads from) and a **One-Click Reset** button.
+- **Secondary loop — Optional Multiple-Choice Checks**: When including multiple-choice checks, keep options matched in length and vary correct positions so formatting reveals no clues.
+- **Real-world practice**: For physical or engineering tasks (e.g., CUDA benchmarking, training runs), pair lessons with concrete execution checklists and prediction-vs-measurement verification.
 
 ## Acquiring Wisdom
 
-Wisdom comes from true real-world interaction - testing your skills outside the learning environment.
-
-When the user asks a question that appears to require wisdom, your default posture should be to attempt to answer - but to ultimately delegate to a **community**.
-
-A community is a place (online or offline) where the user can test their skills in the real world. This might be a forum, a subreddit, a real-world class (budget permitting) or a local interest group.
-
-You should attempt to find high-reputation communities the user can join. If the user expresses a preference that they don't want to join a community, respect it.
+When a question calls for real-world practitioner wisdom beyond sandbox verification, offer a reasoned answer and point to reputable practitioner communities listed in `RESOURCES.md` (unless the user prefers not to join communities).
 
 ## Reference Documents
 
-While creating lessons, you should also create reference documents. Lessons can reference these documents - they are useful for tracking raw units of knowledge useful across lessons.
-
-Lessons will rarely be revisited later - reference documents will be. They should be the compressed essence of the lesson, in a format designed for quick reference.
-
-Some learning topics lend themselves to reference:
-
-- Syntax and code snippets for programming
-- Algorithms and flowcharts for processes
-- Yoga poses and sequences for yoga
-- Exercises and routines for fitness
-- Glossaries for any topic with its own nomenclature
-
-Glossaries, in particular, are an essential reference. Once one is created, it should be adhered to in every lesson.
+Maintain concise, printable reference sheets in `./reference/` (architecture evolution tables, dimension/shape conventions, PyTorch/CUDA operator cheatsheets, and consistent glossaries adhered to across lessons).
 
 ## `NOTES.md`
 
-The user will sometimes express preferences of how they want to be taught, or things you should keep in mind. Global defaults live in [Presentation & Code Walkthroughs](#presentation--code-walkthroughs); use `NOTES.md` for workspace-specific overrides, current progress notes, and project doc sync targets.
+Use `NOTES.md` for workspace-specific learner overrides, current curriculum status, and external project doc sync targets (such as `PROJECT_QA_MEMORY.md`).
